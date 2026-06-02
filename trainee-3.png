@@ -1,0 +1,137 @@
+import { Instagram, Facebook, Twitter, Linkedin, Youtube, Github, ExternalLink } from "lucide-react";
+
+const platforms = [
+  {
+    icon: Instagram,
+    name: "Instagram",
+    handle: "@hotbeansweb",
+    description: "Behind-the-scenes studio life, project previews and team moments.",
+    href: "https://www.instagram.com/accounts/login/",
+    signupHref: "https://www.instagram.com/accounts/emailsignup/",
+    colour: "from-pink-500 to-orange-400",
+    bg: "bg-pink-50 dark:bg-pink-950/30",
+    iconBg: "bg-gradient-to-br from-pink-500 to-orange-400",
+  },
+  {
+    icon: Facebook,
+    name: "Facebook",
+    handle: "Hot Beans Web",
+    description: "Company news, events and community updates.",
+    href: "https://www.facebook.com/login/",
+    signupHref: "https://www.facebook.com/r.php",
+    colour: "from-blue-600 to-blue-400",
+    bg: "bg-blue-50 dark:bg-blue-950/30",
+    iconBg: "bg-gradient-to-br from-blue-600 to-blue-400",
+  },
+  {
+    icon: Twitter,
+    name: "X / Twitter",
+    handle: "@hotbeansweb",
+    description: "Thoughts on sustainable web dev, tools and industry news.",
+    href: "https://x.com/i/flow/login",
+    signupHref: "https://x.com/i/flow/signup",
+    colour: "from-neutral-900 to-neutral-600",
+    bg: "bg-neutral-50 dark:bg-neutral-900/40",
+    iconBg: "bg-gradient-to-br from-neutral-900 to-neutral-600",
+  },
+  {
+    icon: Linkedin,
+    name: "LinkedIn",
+    handle: "Hot Beans Web Ltd",
+    description: "Career opportunities, team milestones and professional updates.",
+    href: "https://www.linkedin.com/login",
+    signupHref: "https://www.linkedin.com/signup",
+    colour: "from-blue-700 to-sky-500",
+    bg: "bg-sky-50 dark:bg-sky-950/30",
+    iconBg: "bg-gradient-to-br from-blue-700 to-sky-500",
+  },
+  {
+    icon: Youtube,
+    name: "YouTube",
+    handle: "Hot Beans Web",
+    description: "Tutorials, project walkthroughs and team talks.",
+    href: "https://accounts.google.com/signin/v2/identifier?service=youtube",
+    signupHref: "https://accounts.google.com/signup?service=youtube",
+    colour: "from-red-600 to-red-400",
+    bg: "bg-red-50 dark:bg-red-950/30",
+    iconBg: "bg-gradient-to-br from-red-600 to-red-400",
+  },
+  {
+    icon: Github,
+    name: "GitHub",
+    handle: "hotbeansweb",
+    description: "Open-source tools and code from the studio.",
+    href: "https://github.com/login",
+    signupHref: "https://github.com/signup",
+    colour: "from-violet-600 to-purple-400",
+    bg: "bg-violet-50 dark:bg-violet-950/30",
+    iconBg: "bg-gradient-to-br from-violet-600 to-purple-400",
+  },
+];
+
+export function SocialMedia() {
+  return (
+    <section id="social" className="py-20 md:py-32 bg-secondary/30">
+      <div className="container mx-auto px-4 md:px-6">
+
+        {/* Heading */}
+        <div className="text-center mb-14">
+          <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            Stay connected
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+            Follow us on social
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+            Keep up with studio life, open-source projects, and our journey building a greener web.
+          </p>
+        </div>
+
+        {/* Platform grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {platforms.map(({ icon: Icon, name, handle, description, href, signupHref, bg, iconBg }) => (
+            <div
+              key={name}
+              className={`flex flex-col gap-4 rounded-2xl p-6 border border-border/60 hover:border-primary/40 hover:shadow-lg transition-all duration-300 ${bg}`}
+            >
+              {/* Icon + platform name */}
+              <div className="flex items-center gap-3">
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-md shrink-0 ${iconBg}`}>
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="font-semibold text-base leading-tight">{name}</p>
+                  <p className="text-sm text-primary font-medium">{handle}</p>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="text-sm text-muted-foreground leading-relaxed flex-1">{description}</p>
+
+              {/* Log in / Sign up buttons */}
+              <div className="flex gap-2 pt-1">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/80 bg-background/70 px-3 py-2 text-xs font-semibold hover:bg-background hover:border-primary/50 transition-all"
+                >
+                  Log in
+                </a>
+                <a
+                  href={signupHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
+                >
+                  Sign up <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
